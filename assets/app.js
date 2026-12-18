@@ -445,7 +445,12 @@ function renderPanel(animate = false) {
 }
 
 function renderItem(item, section) {
-  return item.image_url ? renderPhotoItem(item, section) : renderPlainItem(item, section);
+  const row = item.image_url ? renderPhotoItem(item, section) : renderPlainItem(item, section);
+  row.addEventListener('click', () => {
+    const name = [item.name, item.detail].filter(Boolean).join(' ').trim();
+    window.gtag?.('event', 'ver_item', { item: name.slice(0, 80) });
+  });
+  return row;
 }
 
 function itemPrice(item, money) {
@@ -617,6 +622,8 @@ photoDialog.addEventListener('click', (event) => {
 });
 
 function select(slug, { center = true, scrollPage = true, animate = true } = {}) {
+  const section = sections.find((entry) => entry.slug === slug);
+  if (section) window.gtag?.('event', 'ver_categoria', { categoria: section.name });
   if (slug === currentSection()?.slug) return;
   activeSlug = slug;
   history.replaceState(null, '', `#${slug}`);
