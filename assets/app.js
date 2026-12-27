@@ -460,6 +460,11 @@ function badge(item) {
   if (item.badge === 'mais_pedido') {
     return h('img', { class: 'badge-seal', src: 'assets/selo-mais-vendido.webp?v=202612272121', alt: BADGES.mais_pedido, title: BADGES.mais_pedido, width: '96', height: '96', decoding: 'async' });
   }
+  // "Novidade!": cada letra é um elemento, para a luz e o pulinho passarem de letra em letra.
+  if (item.badge === 'novo') {
+    return h('span', { class: 'badge-new', role: 'img', 'aria-label': 'Novidade' },
+      [...'Novidade!'].map((letter, index) => h('span', { 'aria-hidden': 'true', style: `--i: ${index}` }, letter)));
+  }
   return item.badge && BADGES[item.badge] ? h('span', { class: `badge badge-${item.badge}` }, BADGES[item.badge]) : null;
 }
 

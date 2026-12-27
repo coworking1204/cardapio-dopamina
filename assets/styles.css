@@ -635,6 +635,44 @@ body {
   vertical-align: 2px;
 }
 
+/* Selo "Novidade!": só o texto, em roxo vivo. Uma luz atravessa as letras e cada uma
+   dá um pulinho quando a luz passa por ela; depois o selo descansa até a próxima volta. */
+.badge-new {
+  display: inline-block;
+  margin-left: 8px;
+  color: #b14dff;
+  font-family: 'Manrope', var(--font);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-transform: none;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+
+.badge-new span {
+  display: inline-block;
+  animation: badge-new-wave 3.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.07s);
+}
+
+@keyframes badge-new-wave {
+  0%,
+  16%,
+  100% {
+    color: #b14dff;
+    text-shadow: none;
+    transform: translateY(0);
+  }
+
+  7% {
+    color: #fff;
+    text-shadow: 0 0 6px rgb(200 140 255 / 0.9);
+    transform: translateY(-3px);
+  }
+}
+
 /* Selo "Mais vendido": pequeno, na altura do texto, logo à direita do nome do item. */
 .badge-seal {
   display: inline-block;
