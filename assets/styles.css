@@ -468,10 +468,6 @@ body {
   text-align: right;
 }
 
-.has-two-prices .price {
-  min-width: 3.6rem;
-}
-
 .price-old {
   margin-right: 6px;
   color: var(--lilac);
@@ -592,7 +588,18 @@ body {
 .item-prices {
   display: flex;
   flex-direction: column;
-  margin-top: 2px;
+  margin: 2px 0 0;
+}
+
+.item-plain .item-prices {
+  margin-top: 6px;
+}
+
+.item-addon-prices {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
 }
 
 .price-label {

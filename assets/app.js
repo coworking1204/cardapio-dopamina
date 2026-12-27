@@ -1,7 +1,7 @@
 import {
   fetchMenu, formatPrice, slugify, h, BADGES,
   barNow, promotionStatus, promotionAppliesTo, formatCountdown, formatTime, comparePromotions,
-} from './shared.js?v=202611230900';
+} from './shared.js?v=202612272019';
 
 const els = {
   barName: document.getElementById('bar-name'),
@@ -465,54 +465,59 @@ function renderAddons(item, section) {
     .sort((a, b) => a.position - b.position);
   if (!addons.length) return null;
   const twoPrices = Boolean(section.price2_label);
-  const compactPrice = (value) => value === null ? '' : formatPrice(value).replace(/^R\$\s?/, '');
+  const sized = (label, value) => value === null
+    ? null
+    : h('span', { class: 'price' }, label ? h('span', { class: 'price-label' }, label) : null, formatPrice(value));
   return h('div', { class: 'item-addons' },
     h('span', { class: 'item-addons-title' }, 'Adicionais'),
     h('ul', { class: 'item-addons-list' }, addons.map((addon) => h('li', {
-      class: `item-addon-line${twoPrices ? ' has-two-prices' : ''}${addon.available ? '' : ' is-out'}`,
+      class: `item-addon-line${addon.available ? '' : ' is-out'}`,
     },
       h('span', { class: 'item-addon-name' }, addon.name),
-      addon.available
-        ? h('span', { class: 'price' }, twoPrices ? compactPrice(addon.price) : formatPrice(addon.price ?? addon.price2))
-        : h('span', { class: 'price price-out' }, 'Esgotado'),
-      twoPrices ? h('span', { class: 'price' }, addon.available ? compactPrice(addon.price2) : '') : null,
+      !addon.available
+        ? h('span', { class: 'price price-out' }, 'Esgotado')
+        : twoPrices
+          ? h('span', { class: 'item-addon-prices' }, sized(section.price_label, addon.price), sized(section.price2_label, addon.price2))
+          : h('span', { class: 'price' }, formatPrice(addon.price ?? addon.price2)),
     ))),
   );
 }
 
+// Preços com o nome do tamanho ao lado (abas com dois preços), um por linha.
+function sizedPrices(item, section) {
+  const label = (text) => (section.price2_label && text ? h('span', { class: 'price-label' }, text) : null);
+  const first = itemPrice(item, formatPrice);
+  if (item.available && first) first.prepend(...[label(section.price_label)].filter(Boolean));
+  return [
+    first,
+    item.available && section.price2_label && item.price2 !== null
+      ? h('span', { class: 'price' }, label(section.price2_label), formatPrice(item.price2))
+      : null,
+  ].filter(Boolean);
+}
+
 // Sem foto: nome à esquerda e preço à direita, numa linha só (layout clássico).
+// Em abas com dois preços, cada preço vai embaixo, com o nome do tamanho ao lado.
 function renderPlainItem(item, section) {
   const twoPrices = Boolean(section.price2_label);
-  const money = twoPrices ? (value) => formatPrice(value).replace(/^R\$\s?/, '') : formatPrice;
   return h('li', { class: `item item-plain${item.available ? '' : ' is-out'}` },
-    h('p', { class: `item-line${twoPrices ? ' has-two-prices' : ''}` },
+    h('p', { class: 'item-line' },
       h('span', { class: 'item-name' },
         h('strong', {}, item.name),
         item.detail ? h('span', { class: 'item-detail' }, ` ${item.detail}`) : null,
         badge(item),
       ),
-      itemPrice(item, money),
-      twoPrices
-        ? h('span', { class: 'price' }, item.available && item.price2 !== null ? money(item.price2) : '')
-        : null,
+      twoPrices && item.available ? null : itemPrice(item, formatPrice),
     ),
     item.description ? h('p', { class: 'item-desc' }, item.description) : null,
+    twoPrices && item.available ? h('p', { class: 'item-prices' }, sizedPrices(item, section)) : null,
     renderAddons(item, section),
   );
 }
 
 // Com foto: texto e preço à esquerda, foto pequena à direita; tocar abre a foto grande.
 function renderPhotoItem(item, section) {
-  const twoPrices = Boolean(section.price2_label);
-  const label = (text) => (twoPrices && text ? h('span', { class: 'price-label' }, text) : null);
-  const first = itemPrice(item, formatPrice);
-  if (item.available && first) first.prepend(...[label(section.price_label)].filter(Boolean));
-  const prices = [
-    first,
-    item.available && twoPrices && item.price2 !== null
-      ? h('span', { class: 'price' }, label(section.price2_label), formatPrice(item.price2))
-      : null,
-  ];
+  const prices = sizedPrices(item, section);
 
   return h('li', { class: `item item-photo-row${item.available ? '' : ' is-out'}` },
     h('button', {
@@ -525,7 +530,7 @@ function renderPhotoItem(item, section) {
         h('span', { class: 'item-title' }, item.name, badge(item)),
         item.detail ? h('span', { class: 'item-sub' }, item.detail) : null,
         item.description ? h('span', { class: 'item-desc' }, item.description) : null,
-        h('span', { class: 'item-prices' }, prices.filter(Boolean)),
+        h('span', { class: 'item-prices' }, prices),
       ),
       h('img', { class: 'item-photo', src: item.thumb_url || item.image_url, alt: '', loading: 'lazy', decoding: 'async' }),
     ),
@@ -649,7 +654,7 @@ load().then(startLiveUpdates);
 // Tempo real: a biblioteca do Supabase só é baixada depois que o cardápio já está na tela.
 async function startLiveUpdates() {
   try {
-    const { supabase } = await import('./client.js?v=202611041800');
+    const { supabase } = await import('./client.js?v=202612272019');
     supabase
       .channel('cardapio')
       .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'menu_settings' }, scheduleReload)
