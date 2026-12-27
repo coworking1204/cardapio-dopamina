@@ -760,11 +760,12 @@ body {
   left: 8px;
   bottom: 6px;
   z-index: 1;
-  color: #080808;
+  /* Branco com contorno escuro: aparece em fotos de fundo preto e de fundo branco. */
+  color: #fff;
   font-size: 0.55rem;
   font-weight: 500;
   line-height: 1;
-  text-shadow: 0 0 3px rgba(255, 255, 255, 0.9);
+  text-shadow: 0 0 2px #000, 0 0 4px rgb(0 0 0 / 0.9);
   pointer-events: none;
 }
 
@@ -787,11 +788,12 @@ body {
   -webkit-appearance: none;
   appearance: none;
   background: transparent;
-  color: #111;
+  color: #fff;
   font: inherit;
   font-size: 1.45rem;
   line-height: 1;
-  opacity: 0.72;
+  text-shadow: 0 0 3px #000, 0 0 6px rgb(0 0 0 / 0.8);
+  opacity: 0.9;
   cursor: pointer;
 }
 
@@ -805,7 +807,8 @@ body {
 
 .photo-dots {
   position: absolute;
-  bottom: 10px;
+  /* Acima do aviso "Imagem meramente ilustrativa", para os pontos não cobrirem o texto. */
+  bottom: 22px;
   left: 0;
   right: 0;
   display: flex;
