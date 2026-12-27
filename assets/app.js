@@ -405,6 +405,86 @@ for (const type of ['pointerdown', 'touchstart', 'wheel']) {
   }, { passive: true });
 }
 
+// Tatu do fundo: fica no meio do espaço entre a barra de abas (na posição dela com a página
+// no topo) e o fim da tela. É calculado só quando o topo muda de altura (banner de promoção
+// entrando ou saindo, tela girando), não durante a rolagem, para o tatu não se mexer.
+const tabsNav = els.tabs.closest('.tabs');
+function placeWatermark() {
+  const barBottom = tabsNav.offsetTop + tabsNav.offsetHeight;
+  const limit = Math.max(0, window.innerHeight / 2 - 170);
+  document.body.style.setProperty('--tatu-shift', `${Math.round(Math.min(barBottom / 2, limit))}px`);
+}
+
+// Lente do vidro das abas: um mapa que empurra o fundo para dentro perto das bordas, como a
+// refração do Liquid Glass. Só o Chrome e parentes aceitam filtro SVG no fundo; nos outros
+// (Safari/iPhone) fica o vidro sem a distorção.
+const lensSupported = Boolean(navigator.userAgentData) && CSS.supports('backdrop-filter', 'url(#a)');
+let lensSize = '';
+function buildLens() {
+  if (!lensSupported) return;
+  const w = Math.round(els.tabs.offsetWidth);
+  const hgt = Math.round(els.tabs.offsetHeight);
+  if (!w || !hgt || lensSize === `${w}x${hgt}`) return;
+  lensSize = `${w}x${hgt}`;
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = hgt;
+  const ctx = canvas.getContext('2d');
+  const img = ctx.createImageData(w, hgt);
+  const radius = 14;
+  const edge = 16;
+  for (let y = 0; y < hgt; y += 1) {
+    for (let x = 0; x < w; x += 1) {
+      // Distância até a borda do retângulo arredondado e direção para o centro.
+      const qx = Math.abs(x + 0.5 - w / 2) - (w / 2 - radius);
+      const qy = Math.abs(y + 0.5 - hgt / 2) - (hgt / 2 - radius);
+      const ox = Math.max(qx, 0);
+      const oy = Math.max(qy, 0);
+      const outside = Math.hypot(ox, oy);
+      const dist = radius - outside - Math.min(Math.max(qx, qy), 0);
+      let nx = 0;
+      let ny = 0;
+      if (outside > 0) {
+        nx = ox / outside;
+        ny = oy / outside;
+      } else if (qx > qy) nx = 1;
+      else ny = 1;
+      const force = dist < edge ? (1 - Math.max(dist, 0) / edge) ** 2 : 0;
+      const i = (y * w + x) * 4;
+      img.data[i] = 128 - Math.sign(x + 0.5 - w / 2) * nx * force * 127;
+      img.data[i + 1] = 128 - Math.sign(y + 0.5 - hgt / 2) * ny * force * 127;
+      img.data[i + 2] = 128;
+      img.data[i + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  let svg = document.getElementById('tabs-lens-svg');
+  if (!svg) {
+    svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.id = 'tabs-lens-svg';
+    svg.setAttribute('aria-hidden', 'true');
+    svg.style.cssText = 'position:absolute;width:0;height:0';
+    document.body.append(svg);
+  }
+  svg.innerHTML = `<filter id="tabs-lens" x="0" y="0" width="${w}" height="${hgt}" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+    <feImage href="${canvas.toDataURL()}" x="0" y="0" width="${w}" height="${hgt}" preserveAspectRatio="none" result="map"/>
+    <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="soft"/>
+    <feDisplacementMap in="soft" in2="map" scale="46" xChannelSelector="R" yChannelSelector="G" result="bent"/>
+    <feColorMatrix in="bent" type="saturate" values="1.5"/>
+  </filter>`;
+  document.documentElement.classList.add('glass-lens');
+}
+
+function updateChrome() {
+  placeWatermark();
+  buildLens();
+}
+new ResizeObserver(updateChrome).observe(document.querySelector('.masthead'));
+new ResizeObserver(updateChrome).observe(tabsNav);
+for (const node of document.querySelectorAll('#promo-banner')) new ResizeObserver(updateChrome).observe(node);
+window.addEventListener('resize', updateChrome);
+updateChrome();
+
 // Vibração curtinha ao tocar numa aba.
 // Android: API de vibração do navegador.
 // iPhone: o Safari não tem essa API; mas tocar num rótulo ligado a um <input switch> faz o
