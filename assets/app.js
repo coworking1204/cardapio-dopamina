@@ -465,9 +465,10 @@ function renderAddons(item, section) {
     .sort((a, b) => a.position - b.position);
   if (!addons.length) return null;
   const twoPrices = Boolean(section.price2_label);
-  const sized = (label, value) => value === null
+  // O nome do tamanho só aparece quando há os dois preços; com um só, fica apenas o valor.
+  const sized = (label, value, both) => value === null
     ? null
-    : h('span', { class: 'price' }, label ? h('span', { class: 'price-label' }, label) : null, formatPrice(value));
+    : h('span', { class: 'price' }, both && label ? h('span', { class: 'price-label' }, label) : null, formatPrice(value));
   return h('div', { class: 'item-addons' },
     h('span', { class: 'item-addons-title' }, 'Adicionais'),
     h('ul', { class: 'item-addons-list' }, addons.map((addon) => h('li', {
@@ -477,15 +478,17 @@ function renderAddons(item, section) {
       !addon.available
         ? h('span', { class: 'price price-out' }, 'Esgotado')
         : twoPrices
-          ? h('span', { class: 'item-addon-prices' }, sized(section.price_label, addon.price), sized(section.price2_label, addon.price2))
+          ? h('span', { class: 'item-addon-prices' }, sized(section.price_label, addon.price, addon.price !== null && addon.price2 !== null), sized(section.price2_label, addon.price2, addon.price !== null && addon.price2 !== null))
           : h('span', { class: 'price' }, formatPrice(addon.price ?? addon.price2)),
     ))),
   );
 }
 
-// Preços com o nome do tamanho ao lado (abas com dois preços), um por linha.
+// Preços das abas com dois preços, um por linha. O nome do tamanho só aparece
+// quando o item tem os dois; com um preço só, fica apenas o valor.
 function sizedPrices(item, section) {
-  const label = (text) => (section.price2_label && text ? h('span', { class: 'price-label' }, text) : null);
+  const both = Boolean(section.price2_label) && item.price !== null && item.price2 !== null;
+  const label = (text) => (both && text ? h('span', { class: 'price-label' }, text) : null);
   const first = itemPrice(item, formatPrice);
   if (item.available && first) first.prepend(...[label(section.price_label)].filter(Boolean));
   return [
@@ -567,12 +570,13 @@ function showPhoto(direction) {
     h('strong', {}, item.name),
     ...(item.detail ? [h('span', { class: 'item-detail' }, ` ${item.detail}`)] : []),
   );
+  const both = twoPrices && item.price !== null && item.price2 !== null;
   const promo = item.price !== null && item.promo_price !== null && Number(item.promo_price) < Number(item.price);
   document.getElementById('photo-price').textContent = !item.available
     ? 'Esgotado'
     : [
-        item.price !== null ? `${twoPrices && section.price_label ? `${section.price_label}: ` : ''}${formatPrice(promo ? item.promo_price : item.price)}` : null,
-        twoPrices && item.price2 !== null ? `${section.price2_label}: ${formatPrice(item.price2)}` : null,
+        item.price !== null ? `${both && section.price_label ? `${section.price_label}: ` : ''}${formatPrice(promo ? item.promo_price : item.price)}` : null,
+        twoPrices && item.price2 !== null ? `${both ? `${section.price2_label}: ` : ''}${formatPrice(item.price2)}` : null,
       ].filter(Boolean).join(' · ');
   const desc = document.getElementById('photo-desc');
   desc.textContent = item.description || '';
