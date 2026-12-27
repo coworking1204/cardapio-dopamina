@@ -673,7 +673,8 @@ body {
   }
 }
 
-/* Selo "Mais vendido": só o texto, com um foguinho que balança sem parar. */
+/* Selo "Mais vendido": texto em brasa (degradê de fogo que corre por dentro das letras
+   e um brilho que pulsa em volta), com um foguinho que balança sem parar. */
 .badge-hot {
   display: inline-block;
   margin-left: 8px;
@@ -686,6 +687,37 @@ body {
   text-transform: none;
   white-space: nowrap;
   vertical-align: 1px;
+}
+
+.badge-hot-text {
+  background: linear-gradient(90deg, #ffd84a, #ff8a1f, #ff4a1c, #ff8a1f, #ffd84a) 0 0 / 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation:
+    ember-flow 2.8s linear infinite,
+    ember-glow 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes ember-flow {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: 0 0;
+  }
+}
+
+@keyframes ember-glow {
+  from {
+    filter: drop-shadow(0 0 1px rgb(255 110 30 / 0.35));
+  }
+
+  to {
+    filter: drop-shadow(0 0 5px rgb(255 110 30 / 0.85));
+  }
 }
 
 .flame {

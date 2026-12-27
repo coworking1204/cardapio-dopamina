@@ -478,7 +478,7 @@ function flameIcon() {
 function badge(item) {
   // "Mais vendido": texto com um foguinho desenhado em SVG, que balança por CSS.
   if (item.badge === 'mais_pedido') {
-    return h('span', { class: 'badge-hot' }, BADGES.mais_pedido, flameIcon());
+    return h('span', { class: 'badge-hot' }, h('span', { class: 'badge-hot-text' }, BADGES.mais_pedido), flameIcon());
   }
   // "Novidade!": cada letra é um elemento, para a luz e o pulinho passarem de letra em letra.
   if (item.badge === 'novo') {
