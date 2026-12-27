@@ -1,4 +1,4 @@
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=202612272130';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=202612272137';
 
 export const BADGES = {
   novo: 'Novidade',
