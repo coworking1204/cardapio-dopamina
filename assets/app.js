@@ -356,7 +356,13 @@ function centerTab(slug, behavior = 'smooth') {
   const tab = [...els.tabs.children].find((item) => item.dataset.slug === slug);
   if (!tab) return;
   clearTimeout(tabScrollTimer);
-  const left = tab.offsetLeft + tab.offsetWidth / 2 - els.tabs.clientWidth / 2;
+  // Medido pela posição na tela: offsetLeft conta a partir da faixa das abas, não da barra
+  // que rola, e deixava o alvo 20 px fora do centro (o encaixe do CSS corrigia com um tranco).
+  const track = els.tabs.getBoundingClientRect();
+  const rect = tab.getBoundingClientRect();
+  const delta = rect.left + rect.width / 2 - (track.left + track.width / 2);
+  if (Math.abs(delta) < 1.5) return;
+  const left = els.tabs.scrollLeft + delta;
   ignoreTabScrollUntil = performance.now() + (behavior === 'smooth' ? 450 : 80);
   els.tabs.scrollTo({ left, behavior });
 }
@@ -377,24 +383,31 @@ function closestTabToCenter() {
   return closest;
 }
 
-// Enquanto a pessoa desliza, a categoria que atravessa o centro vira a categoria aberta.
-// Ao parar, o scroll-snap do CSS encaixa a cápsula mais próxima exatamente no centro.
+// Enquanto a pessoa desliza, a categoria que atravessa o centro só troca o destaque na barra
+// (barato, não trava o deslize). A lista de produtos, o endereço e a estatística só são
+// atualizados quando o deslize para. O encaixe no centro fica todo por conta do scroll-snap
+// do CSS, e o código só completa se sobrar diferença depois que o deslize para.
+function settleTabScroll() {
+  const tab = closestTabToCenter();
+  if (!tab?.dataset.slug) return;
+  select(tab.dataset.slug, { center: false, scrollPage: false, animate: false });
+  // Reserva para navegadores em que o encaixe do CSS não age: se a aba já estiver no centro,
+  // isto não faz nada.
+  centerTab(tab.dataset.slug);
+}
+
 els.tabs.addEventListener('scroll', () => {
   if (performance.now() < ignoreTabScrollUntil) return;
   cancelAnimationFrame(tabScrollFrame);
   tabScrollFrame = requestAnimationFrame(() => {
     const tab = closestTabToCenter();
-    if (tab?.dataset.slug && tab.dataset.slug !== currentSection()?.slug) {
-      tapFeedback();
-      select(tab.dataset.slug, { center: false, scrollPage: false, animate: false });
-    }
+    if (!tab || tab.getAttribute('aria-selected') === 'true') return;
+    for (const item of els.tabs.children) item.setAttribute('aria-selected', String(item === tab));
+    tapFeedback();
   });
 
   clearTimeout(tabScrollTimer);
-  tabScrollTimer = setTimeout(() => {
-    const tab = closestTabToCenter();
-    if (tab?.dataset.slug) centerTab(tab.dataset.slug);
-  }, 120);
+  tabScrollTimer = setTimeout(settleTabScroll, 140);
 }, { passive: true });
 
 // Se a pessoa encostar durante um encaixe automático, o dedo volta a comandar na hora.
