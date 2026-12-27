@@ -1,7 +1,7 @@
 import {
   fetchMenu, formatPrice, slugify, h, BADGES,
   barNow, promotionStatus, promotionAppliesTo, formatCountdown, formatTime, comparePromotions,
-} from './shared.js?v=202612272110';
+} from './shared.js?v=202612272121';
 
 const els = {
   barName: document.getElementById('bar-name'),
@@ -458,7 +458,7 @@ function itemPrice(item, money) {
 function badge(item) {
   // "Mais vendido" usa o selo da marca (imagem) no lugar da cápsula de texto.
   if (item.badge === 'mais_pedido') {
-    return h('img', { class: 'badge-seal', src: 'assets/selo-mais-vendido.webp?v=202612272050', alt: BADGES.mais_pedido, title: BADGES.mais_pedido, width: '96', height: '96', decoding: 'async' });
+    return h('img', { class: 'badge-seal', src: 'assets/selo-mais-vendido.webp?v=202612272121', alt: BADGES.mais_pedido, title: BADGES.mais_pedido, width: '96', height: '96', decoding: 'async' });
   }
   return item.badge && BADGES[item.badge] ? h('span', { class: `badge badge-${item.badge}` }, BADGES[item.badge]) : null;
 }
@@ -662,7 +662,7 @@ load().then(startLiveUpdates);
 // Tempo real: a biblioteca do Supabase só é baixada depois que o cardápio já está na tela.
 async function startLiveUpdates() {
   try {
-    const { supabase } = await import('./client.js?v=202612272110');
+    const { supabase } = await import('./client.js?v=202612272121');
     supabase
       .channel('cardapio')
       .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'menu_settings' }, scheduleReload)
