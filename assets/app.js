@@ -1,7 +1,7 @@
 import {
   fetchMenu, formatPrice, slugify, h, BADGES,
   barNow, promotionStatus, promotionAppliesTo, formatCountdown, formatTime, comparePromotions,
-} from './shared.js?v=202612272237';
+} from './shared.js?v=202612272259';
 
 const els = {
   barName: document.getElementById('bar-name'),
@@ -797,7 +797,7 @@ load().then(startLiveUpdates);
 // Tempo real: a biblioteca do Supabase só é baixada depois que o cardápio já está na tela.
 async function startLiveUpdates() {
   try {
-    const { supabase } = await import('./client.js?v=202612272237');
+    const { supabase } = await import('./client.js?v=202612272259');
     supabase
       .channel('cardapio')
       .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'menu_settings' }, scheduleReload)
