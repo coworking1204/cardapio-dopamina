@@ -69,7 +69,7 @@ body {
   width: 100vw;
   height: 100vh;
   height: 100lvh;
-  background: url('tatu.webp?v=202612272309') center / min(90vw, 640px) auto no-repeat;
+  background: url('tatu.webp?v=202612272328') center / min(90vw, 640px) auto no-repeat;
   content: '';
   opacity: 0.09;
   pointer-events: none;
