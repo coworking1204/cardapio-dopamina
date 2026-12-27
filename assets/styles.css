@@ -636,7 +636,7 @@ body {
   text-transform: lowercase;
 }
 
-/* Selo "Novidade!": só o texto, em roxo vivo. Uma luz atravessa as letras e cada uma
+/* Selo "novo": só o texto, em roxo vivo. Uma luz atravessa as letras e cada uma
    dá um pulinho quando a luz passa por ela; depois o selo descansa até a próxima volta. */
 .badge-new {
   display: inline-block;
@@ -674,7 +674,7 @@ body {
   }
 }
 
-/* Megafone do "novidade!": a cada volta (no mesmo ritmo do flash do texto) ele inclina
+/* Megafone do "novo": a cada volta (no mesmo ritmo do flash do texto) ele inclina
    uma vez, de leve, solta três risquinhos de som e volta a ficar parado. */
 .megaphone {
   width: 1.35em;
@@ -808,7 +808,7 @@ body {
   }
 }
 
-/* Selo "Mais vendido": texto em brasa (degradê de fogo que corre por dentro das letras
+/* Selo "em alta": texto em brasa (degradê de fogo que corre por dentro das letras
    e um brilho que pulsa em volta), com um foguinho que balança sem parar. */
 .badge-hot {
   display: inline-block;
@@ -822,6 +822,7 @@ body {
   text-transform: lowercase;
   white-space: nowrap;
   vertical-align: 1px;
+  word-spacing: 0.12em;
 }
 
 .badge-hot-text {

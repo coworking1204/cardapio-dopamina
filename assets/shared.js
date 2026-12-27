@@ -1,8 +1,8 @@
 import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=202612272209';
 
 export const BADGES = {
-  novo: 'Novidade',
-  mais_pedido: 'Mais vendido',
+  novo: 'Novo',
+  mais_pedido: 'Em alta',
   promo: 'Promo',
   em_breve: 'Em breve',
 };

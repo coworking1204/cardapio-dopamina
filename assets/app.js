@@ -497,14 +497,14 @@ function badge(item) {
   if (item.badge === 'promo') {
     return h('span', { class: 'badge-deal' }, h('span', { class: 'badge-deal-text' }, BADGES.promo), boltIcon());
   }
-  // "Mais vendido": texto com um foguinho desenhado em SVG, que balança por CSS.
+  // "em alta": texto com um foguinho desenhado em SVG, que balança por CSS.
   if (item.badge === 'mais_pedido') {
     return h('span', { class: 'badge-hot' }, h('span', { class: 'badge-hot-text' }, BADGES.mais_pedido), flameIcon());
   }
-  // "Novidade!": cada letra é um elemento, para a luz e o pulinho passarem de letra em letra.
+  // "novo": cada letra é um elemento, para a luz e o pulinho passarem de letra em letra.
   if (item.badge === 'novo') {
-    return h('span', { class: 'badge-new', role: 'img', 'aria-label': 'Novidade' },
-      [...'novidade!'].map((letter, index) => h('span', { 'aria-hidden': 'true', style: `--i: ${index}` }, letter)),
+    return h('span', { class: 'badge-new', role: 'img', 'aria-label': BADGES.novo },
+      [...'novo'].map((letter, index) => h('span', { 'aria-hidden': 'true', style: `--i: ${index}` }, letter)),
       megaphoneIcon());
   }
   return item.badge && BADGES[item.badge] ? h('span', { class: `badge badge-${item.badge}` }, BADGES[item.badge]) : null;
