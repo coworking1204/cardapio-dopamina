@@ -68,7 +68,7 @@ body {
   z-index: -1;
   width: min(90vw, 640px);
   aspect-ratio: 1709 / 816;
-  background: url('tatu.webp?v=202612272230') center / contain no-repeat;
+  background: url('tatu.webp?v=202612272334') center / contain no-repeat;
   content: '';
   opacity: 0.09;
   pointer-events: none;
