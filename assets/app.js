@@ -487,7 +487,16 @@ const megaphoneIcon = () => svgIcon('megaphone', [
   ['mega-wave mega-wave-3', 'M18 14.8L20.6 16.8'],
 ]);
 
+// Raio do selo "Promo".
+const boltIcon = () => svgIcon('bolt', [
+  ['bolt-shape', 'M13.6 1.5L4.6 13.4H10.4L8.9 22.5L19.4 9.6H13.1Z'],
+]);
+
 function badge(item) {
+  // "Promo": texto com um raio que balança e relampeja.
+  if (item.badge === 'promo') {
+    return h('span', { class: 'badge-deal' }, h('span', { class: 'badge-deal-text' }, BADGES.promo), boltIcon());
+  }
   // "Mais vendido": texto com um foguinho desenhado em SVG, que balança por CSS.
   if (item.badge === 'mais_pedido') {
     return h('span', { class: 'badge-hot' }, h('span', { class: 'badge-hot-text' }, BADGES.mais_pedido), flameIcon());

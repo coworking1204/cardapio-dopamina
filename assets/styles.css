@@ -746,6 +746,83 @@ body {
   }
 }
 
+/* Selo "Promo": texto azul elétrico com um raio amarelo que balança. De tempos em tempos
+   o raio relampeja e o texto acende junto. */
+.badge-deal {
+  display: inline-block;
+  margin-left: 8px;
+  color: #35c8ff;
+  font-family: 'Manrope', var(--font);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-transform: none;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+
+.badge-deal-text {
+  animation: bolt-text 2.6s linear infinite;
+}
+
+.bolt {
+  width: 1.25em;
+  height: 1.25em;
+  margin: -0.4em 0 -0.25em 1px;
+  overflow: visible;
+  vertical-align: baseline;
+  transform-origin: 50% 0;
+  animation: bolt-swing 0.9s ease-in-out infinite alternate;
+}
+
+.bolt-shape {
+  fill: #ffd21f;
+  animation: bolt-flash 2.6s linear infinite;
+}
+
+@keyframes bolt-swing {
+  from {
+    transform: rotate(-14deg);
+  }
+
+  to {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes bolt-flash {
+  0%,
+  6%,
+  12%,
+  100% {
+    fill: #ffd21f;
+    filter: none;
+  }
+
+  3%,
+  9% {
+    fill: #fff;
+    filter: drop-shadow(0 0 4px #ffe66b);
+  }
+}
+
+@keyframes bolt-text {
+  0%,
+  6%,
+  12%,
+  100% {
+    color: #35c8ff;
+    text-shadow: none;
+  }
+
+  3%,
+  9% {
+    color: #fff;
+    text-shadow: 0 0 6px rgb(53 200 255 / 0.9);
+  }
+}
+
 /* Selo "Mais vendido": texto em brasa (degradê de fogo que corre por dentro das letras
    e um brilho que pulsa em volta), com um foguinho que balança sem parar. */
 .badge-hot {
@@ -843,11 +920,6 @@ body {
   to {
     transform: scale(1.1, 1.2);
   }
-}
-
-.badge-promo {
-  background: linear-gradient(100deg, var(--gold) 10%, #9d4dff 90%);
-  color: #17121c;
 }
 
 .badge-novo {
