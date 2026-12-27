@@ -455,10 +455,30 @@ function itemPrice(item, money) {
     money(promo ? item.promo_price : item.price));
 }
 
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+function flameIcon() {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('class', 'flame');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  for (const [name, d] of [
+    ['flame-outer', 'M12 1.5C13 6 18.5 8.5 18.5 14.8A6.5 6.5 0 0 1 5.5 14.8C5.5 11.6 7.2 9.8 8.8 8.4C9 10.2 9.8 11 10.7 11.3C10 8 10.7 4.2 12 1.5Z'],
+    ['flame-mid', 'M12.2 8.5C13 11.2 16 12.6 16 16.2A4 4 0 0 1 8 16.2C8 14.2 9.2 13.2 10.2 12.2C10.5 13.2 11 13.6 11.5 13.7C11.2 12 11.5 10 12.2 8.5Z'],
+    ['flame-core', 'M12 14C12.8 15.3 14 16.2 14 17.8A2 2 0 0 1 10 17.8C10 16.4 11.3 15.4 12 14Z'],
+  ]) {
+    const path = document.createElementNS(SVG_NS, 'path');
+    path.setAttribute('class', name);
+    path.setAttribute('d', d);
+    svg.append(path);
+  }
+  return svg;
+}
+
 function badge(item) {
-  // "Mais vendido" usa o selo da marca (imagem) no lugar da cápsula de texto.
+  // "Mais vendido": texto com um foguinho desenhado em SVG, que balança por CSS.
   if (item.badge === 'mais_pedido') {
-    return h('img', { class: 'badge-seal', src: 'assets/selo-mais-vendido.webp?v=202612272130', alt: BADGES.mais_pedido, title: BADGES.mais_pedido, width: '96', height: '96', decoding: 'async' });
+    return h('span', { class: 'badge-hot' }, BADGES.mais_pedido, flameIcon());
   }
   // "Novidade!": cada letra é um elemento, para a luz e o pulinho passarem de letra em letra.
   if (item.badge === 'novo') {
