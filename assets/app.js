@@ -419,19 +419,30 @@ for (const type of ['pointerdown', 'touchstart', 'wheel']) {
 }
 
 // Tatu do fundo: fica no meio do espaço entre a barra de abas (na posição dela com a página
-// no topo) e o fim da tela. É calculado só quando o topo muda de altura (banner de promoção
-// entrando ou saindo, tela girando), não durante a rolagem, para o tatu não se mexer.
+// no topo) e o fim da tela. A altura da tela é medida uma vez só e guardada: no iPhone ela
+// muda toda vez que a barra do Safari encolhe ou volta, e recalcular a cada mudança fazia o
+// tatu andar durante a rolagem. Só é medida de novo se a largura mudar (celular girando).
 const tabsNav = els.tabs.closest('.tabs');
+let watermarkWidth = 0;
+let watermarkHeight = 0;
 function placeWatermark() {
+  if (window.innerWidth !== watermarkWidth) {
+    watermarkWidth = window.innerWidth;
+    watermarkHeight = window.innerHeight;
+  }
+  const width = Math.min(watermarkWidth * 0.9, 640);
+  const angle = (24 * Math.PI) / 180;
+  const half = (width * Math.sin(angle) + ((width * 816) / 1709) * Math.cos(angle)) / 2;
   const barBottom = tabsNav.offsetTop + tabsNav.offsetHeight;
-  const limit = Math.max(0, window.innerHeight / 2 - 170);
-  document.body.style.setProperty('--tatu-shift', `${Math.round(Math.min(barBottom / 2, limit))}px`);
+  const middle = (barBottom + watermarkHeight) / 2;
+  const top = Math.max(watermarkHeight / 2, Math.min(middle, watermarkHeight - half - 12));
+  document.body.style.setProperty('--tatu-top', `${Math.round(top)}px`);
 }
-
 new ResizeObserver(placeWatermark).observe(document.querySelector('.masthead'));
-new ResizeObserver(placeWatermark).observe(tabsNav);
-for (const node of document.querySelectorAll('#promo-banner')) new ResizeObserver(placeWatermark).observe(node);
-window.addEventListener('resize', placeWatermark);
+new ResizeObserver(placeWatermark).observe(document.getElementById('promo-banner'));
+window.addEventListener('resize', () => {
+  if (window.innerWidth !== watermarkWidth) placeWatermark();
+});
 placeWatermark();
 
 // Vibração curtinha ao tocar numa aba.

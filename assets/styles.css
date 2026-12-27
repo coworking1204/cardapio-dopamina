@@ -57,23 +57,23 @@ body {
 }
 
 /* Tatu da marca como marca-d'água, bem apagado e na diagonal (rabo embaixo à esquerda,
-   cabeça em cima à direita). A camada cobre a tela inteira e usa a altura "grande" da
-   janela (lvh), que não muda quando a barra do Safari encolhe ou volta; assim o tatu
-   fica parado enquanto o conteúdo rola por cima. O app.js desce o tatu (--tatu-shift)
-   para ele ficar no meio do espaço entre a barra de abas e o fim da tela. */
+   cabeça em cima à direita). Fica preso ao TOPO da tela, numa altura em pixels que o app.js
+   calcula uma vez (--tatu-top): o meio do espaço entre a barra de abas e o fim da tela.
+   Nada aqui depende da altura da janela, que no iPhone muda quando a barra do Safari
+   encolhe ou volta; por isso ele não sobe, desce nem muda de tamanho ao rolar. */
 .menu-page::before {
   position: fixed;
-  top: 0;
-  left: 0;
+  top: var(--tatu-top, 55vh);
+  left: 50%;
   z-index: -1;
-  width: 100vw;
-  height: 100vh;
-  height: 100lvh;
-  background: url('tatu.webp?v=202612272328') center / min(90vw, 640px) auto no-repeat;
+  width: min(90vw, 640px);
+  aspect-ratio: 1709 / 816;
+  background: url('tatu.webp?v=202612272230') center / contain no-repeat;
   content: '';
   opacity: 0.09;
   pointer-events: none;
-  transform: translateY(var(--tatu-shift, 0px)) rotate(-24deg);
+  transform: translate(-50%, -50%) rotate(-24deg);
+  will-change: transform;
 }
 
 .masthead {
