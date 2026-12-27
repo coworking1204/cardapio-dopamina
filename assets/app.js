@@ -431,7 +431,7 @@ function buildLens() {
   canvas.height = hgt;
   const ctx = canvas.getContext('2d');
   const img = ctx.createImageData(w, hgt);
-  const radius = 14;
+  const radius = hgt / 2;
   const edge = 16;
   for (let y = 0; y < hgt; y += 1) {
     for (let x = 0; x < w; x += 1) {

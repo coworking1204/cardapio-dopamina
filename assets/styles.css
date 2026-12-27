@@ -319,7 +319,7 @@ body {
   text-decoration: none;
   text-transform: uppercase;
   white-space: nowrap;
-  transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s;
 }
 
 .tab[aria-selected='true'] {
@@ -330,19 +330,18 @@ body {
 
 /* Abas do cardápio: uma placa de vidro (inspirada no Liquid Glass da Apple) segurando os
    botões. O vidro fica numa camada própria (::before), atrás das abas: quase transparente,
-   com pouco desfoque, cores mais vivas e reflexos de luz nas bordas (::after). Onde o
+   com pouco desfoque e cores mais vivas, sem contorno. Só a aba aberta tem contorno. Onde o
    navegador permite (Chrome/Android), o app.js liga também a lente que entorta o fundo
    perto das bordas (html.glass-lens). */
 .menu-page .tabs {
   padding: 10px var(--gutter);
 }
 
-.menu-page .tabs::before,
-.menu-page .tabs::after {
+.menu-page .tabs::before {
   position: absolute;
   inset: 10px var(--gutter);
   z-index: -1;
-  border-radius: 14px;
+  border-radius: 999px;
   content: '';
   pointer-events: none;
 }
@@ -351,25 +350,11 @@ body {
   background: linear-gradient(180deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.02) 45%, rgb(255 255 255 / 0.05));
   -webkit-backdrop-filter: blur(7px) saturate(150%) brightness(1.06);
   backdrop-filter: blur(7px) saturate(150%) brightness(1.06);
-  box-shadow:
-    inset 0 1px 1px rgb(255 255 255 / 0.28),
-    inset 0 -1px 1px rgb(255 255 255 / 0.1),
-    inset 0 0 14px rgb(255 255 255 / 0.05),
-    0 10px 28px rgb(0 0 0 / 0.5);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.5);
 }
 
 .glass-lens .menu-page .tabs::before {
   backdrop-filter: url("#tabs-lens") brightness(1.06);
-}
-
-/* Aro de luz: mais forte em cima à esquerda e embaixo à direita, como vidro de verdade. */
-.menu-page .tabs::after {
-  z-index: 1;
-  padding: 1px;
-  background: linear-gradient(135deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.06) 32%, rgb(255 255 255 / 0.04) 68%, rgb(255 255 255 / 0.35));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
 
 .menu-page .tabs-track {
@@ -378,7 +363,7 @@ body {
   padding-inline:
     max(4px, calc(50% - var(--tab-edge-start, 42px)))
     max(4px, calc(50% - var(--tab-edge-end, 42px)));
-  border-radius: 14px;
+  border-radius: 999px;
   scroll-snap-type: x mandatory;
   scroll-padding-inline: 50%;
   overscroll-behavior-x: contain;
@@ -410,11 +395,9 @@ body {
 }
 
 .menu-page .tab[aria-selected='true'] {
-  border-radius: 10px;
-  background: rgb(255 255 255 / 0.1);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.22),
-    inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  background: rgb(255 255 255 / 0.08);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.32);
+  transform: scale(1.07);
   color: #b56bff;
   text-shadow: none;
 }
