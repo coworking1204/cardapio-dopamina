@@ -746,80 +746,100 @@ body {
   }
 }
 
-/* Selo "Promo": texto azul elétrico com um raio amarelo que balança. De tempos em tempos
-   o raio relampeja e o texto acende junto. */
+/* Selo "Promo": texto em degradê roxo e amarelo com um raio ao lado. O selo inteiro dá
+   duas batidas (cresce e volta), como um coração, e acende junto; o raio balança e as
+   faíscas piscam. */
 .badge-deal {
   display: inline-block;
   margin-left: 8px;
-  color: #35c8ff;
   font-family: 'Manrope', var(--font);
-  font-size: 0.8rem;
+  font-size: 0.86rem;
   font-weight: 800;
   letter-spacing: 0.01em;
   line-height: 1;
   text-transform: none;
   white-space: nowrap;
   vertical-align: 1px;
+  transform-origin: 0 60%;
+  animation: deal-beat 1.8s ease-in-out infinite;
 }
 
 .badge-deal-text {
-  animation: bolt-text 2.6s linear infinite;
+  background: linear-gradient(90deg, #b14dff 5%, #ffd21f 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
 .bolt {
-  width: 1.25em;
-  height: 1.25em;
-  margin: -0.4em 0 -0.25em 1px;
+  width: 1.4em;
+  height: 1.4em;
+  margin: -0.5em 0 -0.3em 1px;
   overflow: visible;
   vertical-align: baseline;
-  transform-origin: 50% 0;
+  transform-origin: 50% 50%;
   animation: bolt-swing 0.9s ease-in-out infinite alternate;
 }
 
 .bolt-shape {
   fill: #ffd21f;
-  animation: bolt-flash 2.6s linear infinite;
+  stroke: #ffd21f;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.bolt-spark {
+  fill: #c98bff;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: bolt-spark 1.8s ease-in-out infinite;
+}
+
+.bolt-spark-2 {
+  animation-delay: 0.9s;
+}
+
+@keyframes deal-beat {
+  0%,
+  16%,
+  32%,
+  100% {
+    filter: none;
+    transform: scale(1);
+  }
+
+  8% {
+    filter: drop-shadow(0 0 5px rgb(255 210 31 / 0.75));
+    transform: scale(1.16);
+  }
+
+  24% {
+    filter: drop-shadow(0 0 4px rgb(177 77 255 / 0.8));
+    transform: scale(1.1);
+  }
 }
 
 @keyframes bolt-swing {
   from {
-    transform: rotate(-14deg);
+    transform: rotate(-10deg);
   }
 
   to {
-    transform: rotate(14deg);
+    transform: rotate(10deg);
   }
 }
 
-@keyframes bolt-flash {
+@keyframes bolt-spark {
   0%,
-  6%,
-  12%,
   100% {
-    fill: #ffd21f;
-    filter: none;
+    opacity: 0;
+    transform: scale(0.3);
   }
 
-  3%,
-  9% {
-    fill: #fff;
-    filter: drop-shadow(0 0 4px #ffe66b);
-  }
-}
-
-@keyframes bolt-text {
-  0%,
-  6%,
-  12%,
-  100% {
-    color: #35c8ff;
-    text-shadow: none;
-  }
-
-  3%,
-  9% {
-    color: #fff;
-    text-shadow: 0 0 6px rgb(53 200 255 / 0.9);
+  50% {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
