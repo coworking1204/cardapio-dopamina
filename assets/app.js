@@ -487,9 +487,11 @@ const megaphoneIcon = () => svgIcon('megaphone', [
   ['mega-wave mega-wave-3', 'M18 14.8L20.6 16.8'],
 ]);
 
-// Raio do selo "promo": fino e sem enfeites.
+// Raio do selo "promo": fino, com duas faíscas bem pequenas que piscam em volta.
 const boltIcon = () => svgIcon('bolt', [
   ['bolt-shape', 'M13.4 2.5L7.6 12.9H11.4L10.4 21.5L16.4 10.7H12.5Z'],
+  ['bolt-spark bolt-spark-1', 'M19.6 2Q19.6 4.6 22.2 4.6Q19.6 4.6 19.6 7.2Q19.6 4.6 17 4.6Q19.6 4.6 19.6 2Z'],
+  ['bolt-spark bolt-spark-2', 'M5 15.4Q5 17.5 7.1 17.5Q5 17.5 5 19.6Q5 17.5 2.9 17.5Q5 17.5 5 15.4Z'],
 ]);
 
 function badge(item) {
