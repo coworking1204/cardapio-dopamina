@@ -633,6 +633,7 @@ body {
   font-weight: 800;
   letter-spacing: 0.08em;
   vertical-align: 2px;
+  text-transform: lowercase;
 }
 
 /* Selo "Novidade!": só o texto, em roxo vivo. Uma luz atravessa as letras e cada uma
@@ -646,7 +647,7 @@ body {
   font-weight: 800;
   letter-spacing: 0.01em;
   line-height: 1;
-  text-transform: none;
+  text-transform: lowercase;
   white-space: nowrap;
   vertical-align: 1px;
 }
@@ -673,15 +674,17 @@ body {
   }
 }
 
-/* Megafone do "Novidade!": balança como quem anuncia e solta risquinhos de som. */
+/* Megafone do "novidade!": a cada volta (no mesmo ritmo do flash do texto) ele inclina
+   uma vez, de leve, solta três risquinhos de som e volta a ficar parado. */
 .megaphone {
   width: 1.35em;
   height: 1.35em;
   margin: -0.45em 0 -0.3em 4px;
   overflow: visible;
   vertical-align: baseline;
+  transform: rotate(-6deg);
   transform-origin: 30% 70%;
-  animation: mega-shake 1.2s ease-in-out infinite;
+  animation: mega-shake 3.6s ease-in-out 0.5s infinite;
 }
 
 .mega-body {
@@ -697,58 +700,53 @@ body {
   stroke: #ffd84a;
   stroke-width: 1.8;
   stroke-linecap: round;
+  opacity: 0;
   transform-box: fill-box;
   transform-origin: 0 50%;
-  animation: mega-wave 1.2s ease-out infinite;
+  animation: mega-wave 3.6s ease-out 0.5s infinite;
 }
 
 .mega-wave-2 {
-  animation-delay: 0.08s;
+  animation-delay: 0.58s;
 }
 
 .mega-wave-3 {
-  animation-delay: 0.16s;
+  animation-delay: 0.66s;
 }
 
 @keyframes mega-shake {
   0%,
-  60%,
+  22%,
   100% {
     transform: rotate(-6deg);
   }
 
-  15%,
-  45% {
-    transform: rotate(-16deg) scale(1.08);
-  }
-
-  30% {
-    transform: rotate(-9deg) scale(1.04);
+  10% {
+    transform: rotate(-13deg);
   }
 }
 
 @keyframes mega-wave {
   0%,
-  10% {
+  4% {
     opacity: 0;
     transform: translateX(-2px) scale(0.4);
   }
 
-  35% {
+  12% {
     opacity: 1;
     transform: translateX(0) scale(1);
   }
 
-  70%,
+  26%,
   100% {
     opacity: 0;
-    transform: translateX(3px) scale(1.15);
+    transform: translateX(3px) scale(1.1);
   }
 }
 
-/* Selo "Promo": texto em degradê roxo e amarelo com um raio ao lado. O selo inteiro dá
-   duas batidas (cresce e volta), como um coração, e acende junto; o raio balança e as
-   faíscas piscam. */
+/* Selo "promo": texto em degradê roxo e amarelo que cresce e volta bem devagar, como
+   uma respiração. O raio, fino, fica ao lado e só balança de leve, sem pulsar junto. */
 .badge-deal {
   display: inline-block;
   margin-left: 8px;
@@ -757,89 +755,56 @@ body {
   font-weight: 800;
   letter-spacing: 0.01em;
   line-height: 1;
-  text-transform: none;
+  text-transform: lowercase;
   white-space: nowrap;
   vertical-align: 1px;
-  transform-origin: 0 60%;
-  animation: deal-beat 1.8s ease-in-out infinite;
 }
 
 .badge-deal-text {
+  display: inline-block;
   background: linear-gradient(90deg, #b14dff 5%, #ffd21f 95%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
+  transform-origin: 50% 60%;
+  animation: deal-breathe 3.2s ease-in-out infinite;
 }
 
 .bolt {
-  width: 1.4em;
-  height: 1.4em;
-  margin: -0.5em 0 -0.3em 1px;
+  width: 1.05em;
+  height: 1.05em;
+  margin: -0.3em 0 -0.15em 3px;
   overflow: visible;
   vertical-align: baseline;
   transform-origin: 50% 50%;
-  animation: bolt-swing 0.9s ease-in-out infinite alternate;
+  animation: bolt-swing 2.4s ease-in-out infinite alternate;
 }
 
 .bolt-shape {
   fill: #ffd21f;
-  stroke: #ffd21f;
-  stroke-width: 1.6;
-  stroke-linejoin: round;
 }
 
-.bolt-spark {
-  fill: #c98bff;
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
-  animation: bolt-spark 1.8s ease-in-out infinite;
-}
-
-.bolt-spark-2 {
-  animation-delay: 0.9s;
-}
-
-@keyframes deal-beat {
+@keyframes deal-breathe {
   0%,
-  16%,
-  32%,
   100% {
     filter: none;
     transform: scale(1);
   }
 
-  8% {
-    filter: drop-shadow(0 0 5px rgb(255 210 31 / 0.75));
-    transform: scale(1.16);
-  }
-
-  24% {
-    filter: drop-shadow(0 0 4px rgb(177 77 255 / 0.8));
-    transform: scale(1.1);
+  50% {
+    filter: drop-shadow(0 0 4px rgb(255 210 31 / 0.55));
+    transform: scale(1.08);
   }
 }
 
 @keyframes bolt-swing {
   from {
-    transform: rotate(-10deg);
+    transform: rotate(-6deg);
   }
 
   to {
-    transform: rotate(10deg);
-  }
-}
-
-@keyframes bolt-spark {
-  0%,
-  100% {
-    opacity: 0;
-    transform: scale(0.3);
-  }
-
-  50% {
-    opacity: 1;
-    transform: scale(1);
+    transform: rotate(6deg);
   }
 }
 
@@ -854,7 +819,7 @@ body {
   font-weight: 800;
   letter-spacing: 0.01em;
   line-height: 1;
-  text-transform: none;
+  text-transform: lowercase;
   white-space: nowrap;
   vertical-align: 1px;
 }

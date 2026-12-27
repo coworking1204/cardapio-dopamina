@@ -487,11 +487,9 @@ const megaphoneIcon = () => svgIcon('megaphone', [
   ['mega-wave mega-wave-3', 'M18 14.8L20.6 16.8'],
 ]);
 
-// Raio do selo "Promo", de cantos arredondados, com duas faíscas em volta.
+// Raio do selo "promo": fino e sem enfeites.
 const boltIcon = () => svgIcon('bolt', [
-  ['bolt-shape', 'M13.2 2.6L6 12.6H10.8L9.4 21.4L18 10.2H13Z'],
-  ['bolt-spark bolt-spark-1', 'M20.2 1.6Q20.2 4.4 23 4.4Q20.2 4.4 20.2 7.2Q20.2 4.4 17.4 4.4Q20.2 4.4 20.2 1.6Z'],
-  ['bolt-spark bolt-spark-2', 'M4.2 16.6Q4.2 18.8 6.4 18.8Q4.2 18.8 4.2 21Q4.2 18.8 2 18.8Q4.2 18.8 4.2 16.6Z'],
+  ['bolt-shape', 'M13.4 2.5L7.6 12.9H11.4L10.4 21.5L16.4 10.7H12.5Z'],
 ]);
 
 function badge(item) {
@@ -506,7 +504,7 @@ function badge(item) {
   // "Novidade!": cada letra é um elemento, para a luz e o pulinho passarem de letra em letra.
   if (item.badge === 'novo') {
     return h('span', { class: 'badge-new', role: 'img', 'aria-label': 'Novidade' },
-      [...'Novidade!'].map((letter, index) => h('span', { 'aria-hidden': 'true', style: `--i: ${index}` }, letter)),
+      [...'novidade!'].map((letter, index) => h('span', { 'aria-hidden': 'true', style: `--i: ${index}` }, letter)),
       megaphoneIcon());
   }
   return item.badge && BADGES[item.badge] ? h('span', { class: `badge badge-${item.badge}` }, BADGES[item.badge]) : null;
