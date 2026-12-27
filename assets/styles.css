@@ -56,20 +56,23 @@ body {
   background: var(--plum);
 }
 
-/* Tatu da marca como marca-d'água: fixo atrás do conteúdo, na diagonal (rabo embaixo à
-   esquerda, cabeça em cima à direita) e bem apagado, para não disputar com textos e preços. */
+/* Tatu da marca como marca-d'água, bem apagado e na diagonal (rabo embaixo à esquerda,
+   cabeça em cima à direita). A camada cobre a tela inteira e usa a altura "grande" da
+   janela (lvh), que não muda quando a barra do Safari encolhe ou volta; assim o tatu
+   fica parado, no centro, enquanto o conteúdo rola por cima. */
 .menu-page::before {
   position: fixed;
-  top: 54%;
-  left: 50%;
+  top: 0;
+  left: 0;
   z-index: -1;
-  width: min(90vw, 640px);
-  aspect-ratio: 1709 / 816;
-  background: url('tatu.webp?v=202612272230') center / contain no-repeat;
+  width: 100vw;
+  height: 100vh;
+  height: 100lvh;
+  background: url('tatu.webp?v=202612272230') center / min(90vw, 640px) auto no-repeat;
   content: '';
   opacity: 0.09;
   pointer-events: none;
-  transform: translate(-50%, -50%) rotate(-24deg);
+  transform: rotate(-24deg);
 }
 
 .masthead {
@@ -427,9 +430,9 @@ body {
   list-style: none;
 }
 
-/* Linha bem sutil entre um item e outro */
+/* Sem linha entre os itens (ela riscava o tatu do fundo): a separação é só o espaço. */
 .item + .item {
-  border-top: 1px solid rgb(255 248 234 / 0.08);
+  margin-top: 6px;
 }
 
 
