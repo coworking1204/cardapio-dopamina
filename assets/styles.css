@@ -673,6 +673,79 @@ body {
   }
 }
 
+/* Megafone do "Novidade!": balança como quem anuncia e solta risquinhos de som. */
+.megaphone {
+  width: 1.35em;
+  height: 1.35em;
+  margin: -0.45em 0 -0.3em 4px;
+  overflow: visible;
+  vertical-align: baseline;
+  transform-origin: 30% 70%;
+  animation: mega-shake 1.2s ease-in-out infinite;
+}
+
+.mega-body {
+  fill: #b14dff;
+}
+
+.mega-handle {
+  fill: #7d2fc4;
+}
+
+.mega-wave {
+  fill: none;
+  stroke: #ffd84a;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  animation: mega-wave 1.2s ease-out infinite;
+}
+
+.mega-wave-2 {
+  animation-delay: 0.08s;
+}
+
+.mega-wave-3 {
+  animation-delay: 0.16s;
+}
+
+@keyframes mega-shake {
+  0%,
+  60%,
+  100% {
+    transform: rotate(-6deg);
+  }
+
+  15%,
+  45% {
+    transform: rotate(-16deg) scale(1.08);
+  }
+
+  30% {
+    transform: rotate(-9deg) scale(1.04);
+  }
+}
+
+@keyframes mega-wave {
+  0%,
+  10% {
+    opacity: 0;
+    transform: translateX(-2px) scale(0.4);
+  }
+
+  35% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+
+  70%,
+  100% {
+    opacity: 0;
+    transform: translateX(3px) scale(1.15);
+  }
+}
+
 /* Selo "Mais vendido": texto em brasa (degradê de fogo que corre por dentro das letras
    e um brilho que pulsa em volta), com um foguinho que balança sem parar. */
 .badge-hot {

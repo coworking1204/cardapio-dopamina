@@ -457,23 +457,35 @@ function itemPrice(item, money) {
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
-function flameIcon() {
+// Ícone desenhado em SVG: cada traço recebe uma classe para ser animado pelo CSS.
+function svgIcon(name, paths) {
   const svg = document.createElementNS(SVG_NS, 'svg');
-  svg.setAttribute('class', 'flame');
+  svg.setAttribute('class', name);
   svg.setAttribute('viewBox', '0 0 24 24');
   svg.setAttribute('aria-hidden', 'true');
-  for (const [name, d] of [
-    ['flame-outer', 'M12 1.5C13 6 18.5 8.5 18.5 14.8A6.5 6.5 0 0 1 5.5 14.8C5.5 11.6 7.2 9.8 8.8 8.4C9 10.2 9.8 11 10.7 11.3C10 8 10.7 4.2 12 1.5Z'],
-    ['flame-mid', 'M12.2 8.5C13 11.2 16 12.6 16 16.2A4 4 0 0 1 8 16.2C8 14.2 9.2 13.2 10.2 12.2C10.5 13.2 11 13.6 11.5 13.7C11.2 12 11.5 10 12.2 8.5Z'],
-    ['flame-core', 'M12 14C12.8 15.3 14 16.2 14 17.8A2 2 0 0 1 10 17.8C10 16.4 11.3 15.4 12 14Z'],
-  ]) {
+  for (const [pathClass, d] of paths) {
     const path = document.createElementNS(SVG_NS, 'path');
-    path.setAttribute('class', name);
+    path.setAttribute('class', pathClass);
     path.setAttribute('d', d);
     svg.append(path);
   }
   return svg;
 }
+
+const flameIcon = () => svgIcon('flame', [
+  ['flame-outer', 'M12 1.5C13 6 18.5 8.5 18.5 14.8A6.5 6.5 0 0 1 5.5 14.8C5.5 11.6 7.2 9.8 8.8 8.4C9 10.2 9.8 11 10.7 11.3C10 8 10.7 4.2 12 1.5Z'],
+  ['flame-mid', 'M12.2 8.5C13 11.2 16 12.6 16 16.2A4 4 0 0 1 8 16.2C8 14.2 9.2 13.2 10.2 12.2C10.5 13.2 11 13.6 11.5 13.7C11.2 12 11.5 10 12.2 8.5Z'],
+  ['flame-core', 'M12 14C12.8 15.3 14 16.2 14 17.8A2 2 0 0 1 10 17.8C10 16.4 11.3 15.4 12 14Z'],
+]);
+
+// Megafone apontando para a direita, com três risquinhos de som saindo da boca.
+const megaphoneIcon = () => svgIcon('megaphone', [
+  ['mega-handle', 'M5.6 14.2L7.2 19.2A1 1 0 0 0 8.2 19.9H9.3A1 1 0 0 0 10.2 18.6L8.9 14.6Z'],
+  ['mega-body', 'M2.5 9.6A1.2 1.2 0 0 1 3.7 8.4H7L14.2 4.3A0.8 0.8 0 0 1 15.4 5V18A0.8 0.8 0 0 1 14.2 18.7L7 14.6H3.7A1.2 1.2 0 0 1 2.5 13.4Z'],
+  ['mega-wave mega-wave-1', 'M18 8.2L20.6 6.2'],
+  ['mega-wave mega-wave-2', 'M18.6 11.5H22'],
+  ['mega-wave mega-wave-3', 'M18 14.8L20.6 16.8'],
+]);
 
 function badge(item) {
   // "Mais vendido": texto com um foguinho desenhado em SVG, que balança por CSS.
@@ -483,7 +495,8 @@ function badge(item) {
   // "Novidade!": cada letra é um elemento, para a luz e o pulinho passarem de letra em letra.
   if (item.badge === 'novo') {
     return h('span', { class: 'badge-new', role: 'img', 'aria-label': 'Novidade' },
-      [...'Novidade!'].map((letter, index) => h('span', { 'aria-hidden': 'true', style: `--i: ${index}` }, letter)));
+      [...'Novidade!'].map((letter, index) => h('span', { 'aria-hidden': 'true', style: `--i: ${index}` }, letter)),
+      megaphoneIcon());
   }
   return item.badge && BADGES[item.badge] ? h('span', { class: `badge badge-${item.badge}` }, BADGES[item.badge]) : null;
 }
