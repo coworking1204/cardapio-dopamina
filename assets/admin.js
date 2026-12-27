@@ -1,8 +1,8 @@
-import { supabase, editKey, clearEditKey } from './client.js?v=202612272019';
+import { supabase, editKey, clearEditKey } from './client.js?v=202612272025';
 import {
   fetchMenu, formatPrice, parsePrice, h, BADGES,
   WEEKDAYS, barNow, promotionStatus, formatTime, comparePromotions,
-} from './shared.js?v=202612272019';
+} from './shared.js?v=202612272025';
 
 const $ = (id) => document.getElementById(id);
 const SAFE_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
