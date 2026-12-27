@@ -56,6 +56,22 @@ body {
   background: var(--plum);
 }
 
+/* Tatu da marca como marca-d'água: fixo atrás do conteúdo, na diagonal (rabo embaixo à
+   esquerda, cabeça em cima à direita) e bem apagado, para não disputar com textos e preços. */
+.menu-page::before {
+  position: fixed;
+  top: 54%;
+  left: 50%;
+  z-index: -1;
+  width: min(90vw, 640px);
+  aspect-ratio: 1709 / 816;
+  background: url('tatu.webp?v=202612272230') center / contain no-repeat;
+  content: '';
+  opacity: 0.09;
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(-24deg);
+}
+
 .masthead {
   padding: calc(36px + env(safe-area-inset-top)) var(--gutter) 18px;
 }
