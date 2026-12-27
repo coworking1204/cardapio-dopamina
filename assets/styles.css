@@ -635,6 +635,20 @@ body {
   vertical-align: 2px;
 }
 
+/* Selo "Mais vendido": pequeno, na altura do texto, logo à direita do nome do item. */
+.badge-seal {
+  display: inline-block;
+  width: 1.75em;
+  height: 1.75em;
+  margin: -0.5em 0 -0.4em 7px;
+  vertical-align: middle;
+  object-fit: contain;
+}
+
+.is-out .badge-seal {
+  opacity: 0.45;
+}
+
 .badge-promo {
   background: linear-gradient(100deg, var(--gold) 10%, #9d4dff 90%);
   color: #17121c;
