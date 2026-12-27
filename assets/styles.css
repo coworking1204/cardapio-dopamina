@@ -652,8 +652,8 @@ body {
   text-transform: lowercase;
 }
 
-/* Selo "novo": só o texto, em roxo vivo. Uma luz atravessa as letras e cada uma
-   dá um pulinho quando a luz passa por ela; depois o selo descansa até a próxima volta. */
+/* Selo "novo": só o texto, em roxo vivo, que cresce e volta bem devagar, como uma
+   respiração, com um brilho roxo no auge. */
 .badge-new {
   display: inline-block;
   margin-left: 8px;
@@ -668,29 +668,26 @@ body {
   vertical-align: 1px;
 }
 
-.badge-new span {
+.badge-new-text {
   display: inline-block;
-  animation: badge-new-wave 3.6s ease-in-out infinite;
-  animation-delay: calc(var(--i) * 0.07s);
+  transform-origin: 50% 60%;
+  animation: badge-new-breathe 3.2s ease-in-out infinite;
 }
 
-@keyframes badge-new-wave {
+@keyframes badge-new-breathe {
   0%,
-  16%,
   100% {
-    color: #b14dff;
-    text-shadow: none;
-    transform: translateY(0);
+    filter: none;
+    transform: scale(1);
   }
 
-  7% {
-    color: #fff;
-    text-shadow: 0 0 6px rgb(200 140 255 / 0.9);
-    transform: translateY(-3px);
+  50% {
+    filter: drop-shadow(0 0 4px rgb(177 77 255 / 0.7));
+    transform: scale(1.08);
   }
 }
 
-/* Megafone do "novo": a cada volta (no mesmo ritmo do flash do texto) ele inclina
+/* Megafone do "novo": a cada 3,6 s ele inclina
    uma vez, de leve, solta três risquinhos de som e volta a ficar parado. */
 .megaphone {
   width: 1.35em;
@@ -761,8 +758,9 @@ body {
   }
 }
 
-/* Selo "promo": texto em degradê roxo e amarelo que cresce e volta bem devagar, como
-   uma respiração. O raio, fino, fica ao lado e só balança de leve, sem pulsar junto. */
+/* Selo "promo": letras em degradê roxo e amarelo. Uma luz atravessa as letras e cada uma
+   dá um pulinho quando a luz passa; depois o selo descansa até a próxima volta. O raio,
+   fino, fica ao lado e só balança de leve. */
 .badge-deal {
   display: inline-block;
   margin-left: 8px;
@@ -776,15 +774,11 @@ body {
   vertical-align: 1px;
 }
 
-.badge-deal-text {
+.badge-deal-letter {
   display: inline-block;
-  background: linear-gradient(90deg, #b14dff 5%, #ffd21f 95%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  transform-origin: 50% 60%;
-  animation: deal-breathe 3.2s ease-in-out infinite;
+  color: var(--c);
+  animation: badge-deal-wave 3.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.07s);
 }
 
 .bolt {
@@ -826,16 +820,19 @@ body {
   }
 }
 
-@keyframes deal-breathe {
+@keyframes badge-deal-wave {
   0%,
+  16%,
   100% {
-    filter: none;
-    transform: scale(1);
+    color: var(--c);
+    text-shadow: none;
+    transform: translateY(0);
   }
 
-  50% {
-    filter: drop-shadow(0 0 4px rgb(255 210 31 / 0.55));
-    transform: scale(1.08);
+  7% {
+    color: #fff;
+    text-shadow: 0 0 6px rgb(255 225 120 / 0.9);
+    transform: translateY(-3px);
   }
 }
 
