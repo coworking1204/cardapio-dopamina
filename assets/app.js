@@ -1,7 +1,7 @@
 import {
   fetchMenu, formatPrice, slugify, h, BADGES,
   barNow, promotionStatus, promotionAppliesTo, formatCountdown, formatTime, comparePromotions,
-} from './shared.js?v=202612272334';
+} from './shared.js?v=202612280329';
 
 const els = {
   barName: document.getElementById('bar-name'),
@@ -761,7 +761,7 @@ load().then(startLiveUpdates).then(showClubTab);
 // qualquer falha aqui deixa o cardápio como está.
 async function showClubTab() {
   try {
-    const { hasClubAccess } = await import('./club-client.js?v=202612272334');
+    const { hasClubAccess } = await import('./club-client.js?v=202612280329');
     if (!(await hasClubAccess())) return;
     clubTab = h('a', { class: 'tab', href: 'fidelidade/', style: 'scroll-snap-align: none' }, 'Fidelidade');
     renderTabs({ center: false });
@@ -771,7 +771,7 @@ async function showClubTab() {
 // Tempo real: a biblioteca do Supabase só é baixada depois que o cardápio já está na tela.
 async function startLiveUpdates() {
   try {
-    const { supabase } = await import('./client.js?v=202612272334');
+    const { supabase } = await import('./client.js?v=202612280329');
     supabase
       .channel('cardapio')
       .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'menu_settings' }, scheduleReload)

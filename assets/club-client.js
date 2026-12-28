@@ -1,5 +1,5 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/+esm';
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=202612272334';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=202612280329';
 
 // Conexão com login por conta, separada da conexão do cardápio (que não tem login).
 // A sessão guardada no aparelho só diz ao banco quem está pedindo; quem decide se a pessoa
