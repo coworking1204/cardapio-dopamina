@@ -1,0 +1,56 @@
+/* Login da área restrita (fidelidade/index.html) */
+.club-page::before {
+  content: none;
+}
+
+.club-login {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: calc(64px + env(safe-area-inset-top)) var(--gutter) 40px;
+}
+
+.club-login label {
+  display: block;
+  margin: 18px 0 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.club-login input {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 14px;
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: 12px;
+  background: var(--plum-deep);
+  color: var(--white);
+  font: 500 1rem var(--font);
+}
+
+.club-login button {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #000;
+  font: 800 1rem var(--font);
+  cursor: pointer;
+}
+
+.club-login button:disabled {
+  opacity: 0.6;
+}
+
+.club-login p {
+  min-height: 1.4em;
+  color: var(--danger);
+  font-size: 0.9rem;
+}
+
+.club-login a {
+  color: var(--lilac);
+  font-size: 0.9rem;
+}

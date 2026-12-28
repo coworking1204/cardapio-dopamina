@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <!-- blob: em script-src existe só aqui: a tela chega do banco depois do login (assets/club-page.js) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; script-src 'self' blob: https://cdn.jsdelivr.net; script-src-attr 'none'; connect-src 'self' https://zpwquzllpdqrpmwniupn.supabase.co https://cdn.jsdelivr.net; img-src 'self' data: https://zpwquzllpdqrpmwniupn.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; media-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>Acesso restrito | Dopamina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css?v=202612272334">
+  <link rel="stylesheet" href="../assets/club-login.css?v=202612272334">
+  <script type="module" src="../assets/club-page.js?v=202612272334"></script>
+</head>
+<body class="menu-page club-page">
+  <div id="club-root"></div>
+  <main id="login" class="club-login" hidden>
+    <h1 class="section-title">Acesso restrito</h1>
+    <form id="login-form">
+      <label for="email">E-mail</label>
+      <input id="email" name="email" type="email" autocomplete="username" required>
+      <label for="password">Senha</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button type="submit">Entrar</button>
+      <p id="login-message" role="alert"></p>
+    </form>
+    <a href="../">Voltar ao cardápio</a>
+  </main>
+</body>
+</html>

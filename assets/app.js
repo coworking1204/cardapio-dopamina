@@ -18,6 +18,7 @@ let activeSlug = decodeURIComponent(location.hash.slice(1));
 let tabScrollFrame = 0;
 let tabScrollTimer = 0;
 let ignoreTabScrollUntil = 0;
+let clubTab = null;
 
 const CACHE_KEY = 'menu-cache-v1';
 let lastJson = '';
@@ -334,7 +335,8 @@ function renderTabs({ center = true } = {}) {
       ),
     );
   }
-  for (const tab of els.tabs.children) {
+  if (clubTab) els.tabs.append(clubTab);
+  for (const tab of els.tabs.querySelectorAll('[data-slug]')) {
     tab.setAttribute('aria-selected', String(tab.dataset.slug === current?.slug));
   }
   requestAnimationFrame(() => {
@@ -346,7 +348,7 @@ function renderTabs({ center = true } = {}) {
 // Dá espaço nas pontas para a primeira e a última categoria também conseguirem parar no centro.
 function updateTabEdgeSpace() {
   const first = els.tabs.firstElementChild;
-  const last = els.tabs.lastElementChild;
+  const last = els.tabs.querySelector('[data-slug]:last-of-type') ?? els.tabs.lastElementChild;
   if (!first || !last) return;
   els.tabs.style.setProperty('--tab-edge-start', `${first.offsetWidth / 2}px`);
   els.tabs.style.setProperty('--tab-edge-end', `${last.offsetWidth / 2}px`);
@@ -372,7 +374,7 @@ function closestTabToCenter() {
   const center = track.left + track.width / 2;
   let closest = null;
   let distance = Infinity;
-  for (const tab of els.tabs.children) {
+  for (const tab of els.tabs.querySelectorAll('[data-slug]')) {
     const rect = tab.getBoundingClientRect();
     const nextDistance = Math.abs(rect.left + rect.width / 2 - center);
     if (nextDistance < distance) {
@@ -752,7 +754,19 @@ document.addEventListener('visibilitychange', () => {
 window.addEventListener('online', scheduleReload);
 
 showCached();
-load().then(startLiveUpdates);
+load().then(startLiveUpdates).then(showClubTab);
+
+// Aba Fidelidade (em desenvolvimento): é um link para fidelidade/, criado só quando o banco
+// confirma que esta conta pode ver. Para os clientes ela não chega a existir na página, e
+// qualquer falha aqui deixa o cardápio como está.
+async function showClubTab() {
+  try {
+    const { hasClubAccess } = await import('./club-client.js?v=202612272334');
+    if (!(await hasClubAccess())) return;
+    clubTab = h('a', { class: 'tab', href: 'fidelidade/', style: 'scroll-snap-align: none' }, 'Fidelidade');
+    renderTabs({ center: false });
+  } catch {}
+}
 
 // Tempo real: a biblioteca do Supabase só é baixada depois que o cardápio já está na tela.
 async function startLiveUpdates() {

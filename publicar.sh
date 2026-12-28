@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 v=$(date -u +%Y%m%d%H%M)
-sed -i -E "s/\?v=[0-9]+/?v=$v/g" index.html admin.html assets/app.js assets/admin.js assets/shared.js assets/client.js
+sed -i -E "s/\?v=[0-9]+/?v=$v/g" index.html admin.html fidelidade/index.html assets/*.js assets/styles.css
 git add -A
 git commit -qm "${1:-Publicar versão $v}" || true
 git push -q origin main
