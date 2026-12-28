@@ -19,3 +19,9 @@ export async function loadClubFiles() {
   if (error) throw error;
   return Object.fromEntries(data.map((file) => [file.name, file.content]));
 }
+
+// Conta do cliente do Dopa Club (telefone + código). Sessão separada de propósito: entrar como
+// cliente não dá o acesso privado acima, e sair de uma não encerra a outra.
+export const createMemberClient = () => createClient(SUPABASE_URL, SUPABASE_KEY, {
+  auth: { storageKey: 'dopa-club-cliente', persistSession: true, autoRefreshToken: true, detectSessionInUrl: false },
+});
