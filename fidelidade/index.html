@@ -2,8 +2,9 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <!-- blob: em script-src existe só aqui: a tela chega do banco depois do login (assets/club-page.js) -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; script-src 'self' blob: https://cdn.jsdelivr.net; script-src-attr 'none'; connect-src 'self' https://zpwquzllpdqrpmwniupn.supabase.co https://cdn.jsdelivr.net; img-src 'self' data: https://zpwquzllpdqrpmwniupn.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; media-src 'none'; upgrade-insecure-requests">
+  <!-- blob: em script-src existe só aqui: a tela chega do banco depois do login (assets/club-page.js).
+       'wasm-unsafe-eval' é para os leitores de QR Code e de texto do scanner. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; script-src 'self' blob: 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src blob:; script-src-attr 'none'; connect-src 'self' https://zpwquzllpdqrpmwniupn.supabase.co https://cdn.jsdelivr.net; img-src 'self' data: https://zpwquzllpdqrpmwniupn.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; media-src 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000">

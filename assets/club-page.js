@@ -23,13 +23,16 @@ async function open() {
   if (!(await hasClubAccess())) return false;
   const files = await loadClubFiles();
   if (!files['club.js']) throw new Error('Arquivos da tela não encontrados');
+  // Cada arquivo .js do banco vira um módulo; a tela pede os outros quando precisa.
+  const load = async (name) => {
+    const url = URL.createObjectURL(new Blob([files[name]], { type: 'text/javascript' }));
+    try { return await import(url); } finally { URL.revokeObjectURL(url); }
+  };
   document.head.append(h('style', {}, files['club.css']));
-  const url = URL.createObjectURL(new Blob([files['club.js']], { type: 'text/javascript' }));
-  const { mount } = await import(url);
-  URL.revokeObjectURL(url);
+  const { mount } = await load('club.js');
   login.hidden = true;
   await mount(root, {
-    h, data: JSON.parse(files['demo.json']), menuHref: '../', tatu: '../assets/tatu.webp',
+    h, load, data: JSON.parse(files['demo.json']), menuHref: '../', tatu: '../assets/tatu.webp',
     member: createMemberClient(), owner: club, onSignOut: signOut,
   });
   return true;
