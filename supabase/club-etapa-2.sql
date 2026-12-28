@@ -143,22 +143,18 @@ begin
 end;
 $$;
 
--- O telefone vem do login confirmado por código, nunca do formulário.
-create or replace function public.club_register(p_name text, p_birth_date date, p_sex text, p_promos boolean)
+-- Valida e grava o cadastro de quem está logado. Interna: quem chama já conferiu o telefone.
+create or replace function public.club_create_member(p_phone text, p_name text, p_birth_date date, p_sex text, p_promos boolean)
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare
-  v_phone text;
   v_name text;
   v_today date := (now() at time zone 'America/Sao_Paulo')::date;
   m public.club_members;
 begin
-  select u.phone into v_phone from auth.users u where u.id = auth.uid() and u.phone_confirmed_at is not null;
-  if v_phone is null then raise exception 'telefone_nao_confirmado'; end if;
   if exists (select 1 from public.club_members where id = auth.uid()) then
     return public.club_member_json(public.club_current_member());
   end if;
-  if not public.club_valid_phone(v_phone) then raise exception 'telefone_invalido'; end if;
-  if not public.club_phone_allowed(v_phone) then raise exception 'telefone_nao_liberado'; end if;
+  if not public.club_valid_phone(p_phone) then raise exception 'telefone_invalido'; end if;
   v_name := public.club_clean_name(p_name);
   if p_birth_date is null or p_birth_date > v_today or p_birth_date < v_today - interval '110 years' then
     raise exception 'nascimento_invalido';
@@ -167,13 +163,26 @@ begin
   if p_sex is null or p_sex not in ('masculino', 'feminino', 'nao_informado') then raise exception 'sexo_invalido'; end if;
   begin
     insert into public.club_members (id, name, phone, birth_date, sex, promos_ok)
-    values (auth.uid(), v_name, v_phone, p_birth_date, p_sex, coalesce(p_promos, false))
+    values (auth.uid(), v_name, p_phone, p_birth_date, p_sex, coalesce(p_promos, false))
     returning * into m;
   exception when unique_violation then
     raise exception 'telefone_ja_cadastrado';
   end;
   insert into public.club_consents (member_id, topic, granted, source) values (m.id, 'promos', m.promos_ok, 'cadastro');
   return public.club_member_json(m);
+end;
+$$;
+revoke all on function public.club_create_member(text, text, date, text, boolean) from public, anon, authenticated;
+
+-- O telefone vem do login confirmado por código, nunca do formulário.
+create or replace function public.club_register(p_name text, p_birth_date date, p_sex text, p_promos boolean)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare v_phone text;
+begin
+  select u.phone into v_phone from auth.users u where u.id = auth.uid() and u.phone_confirmed_at is not null;
+  if v_phone is null then raise exception 'telefone_nao_confirmado'; end if;
+  if not public.club_phone_allowed(v_phone) then raise exception 'telefone_nao_liberado'; end if;
+  return public.club_create_member(v_phone, p_name, p_birth_date, p_sex, p_promos);
 end;
 $$;
 

@@ -1,5 +1,5 @@
-import { h } from './shared.js?v=202612280354';
-import { club, createMemberClient, hasClubAccess, loadClubFiles } from './club-client.js?v=202612280354';
+import { h } from './shared.js?v=202612280404';
+import { club, createMemberClient, hasClubAccess, loadClubFiles } from './club-client.js?v=202612280404';
 
 // Porta de entrada: esta página pública só tem o login. A tela em si vem do banco.
 const root = document.getElementById('club-root');
@@ -30,7 +30,7 @@ async function open() {
   login.hidden = true;
   await mount(root, {
     h, data: JSON.parse(files['demo.json']), menuHref: '../', tatu: '../assets/tatu.webp',
-    member: createMemberClient(), onSignOut: signOut,
+    member: createMemberClient(), owner: club, onSignOut: signOut,
   });
   return true;
 }
