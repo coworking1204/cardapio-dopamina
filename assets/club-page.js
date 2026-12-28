@@ -1,5 +1,5 @@
-import { h } from './shared.js?v=202612280404';
-import { club, createMemberClient, hasClubAccess, loadClubFiles } from './club-client.js?v=202612280404';
+import { h } from './shared.js?v=202612280439';
+import { club, createMemberClient, hasClubAccess, loadClubFiles } from './club-client.js?v=202612280439';
 
 // Porta de entrada: esta página pública só tem o login. A tela em si vem do banco.
 const root = document.getElementById('club-root');
